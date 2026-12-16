@@ -21,7 +21,7 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/player"
+	"github.com/BrandonDedolph/core-lib/player"
 )
 
 // Now Playing: the preview listen as a state of the app rather than of the

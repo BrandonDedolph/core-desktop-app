@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // forbidden are the words the front of the window no longer uses: the old

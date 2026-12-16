@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // dupUI is the canned duplicate chooser on the fake backend, drawn once so

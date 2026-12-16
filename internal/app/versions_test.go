@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/version"
 )
 
 func TestVersionLess(t *testing.T) {

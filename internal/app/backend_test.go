@@ -2,7 +2,7 @@ package app
 
 import (
 	"errors"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
+	"github.com/BrandonDedolph/core-lib/flasher"
 	"os/exec"
 	"path/filepath"
 	"reflect"
@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // --- the flash wiring ---------------------------------------------------

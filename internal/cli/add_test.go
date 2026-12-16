@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
+	"github.com/BrandonDedolph/core-lib/flac"
 )
 
 // addCLIFixture is a download folder with one album and one file with no

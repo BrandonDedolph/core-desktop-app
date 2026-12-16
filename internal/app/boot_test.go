@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
+	"github.com/BrandonDedolph/core-lib/doctor"
 )
 
 func TestBootWords(t *testing.T) {

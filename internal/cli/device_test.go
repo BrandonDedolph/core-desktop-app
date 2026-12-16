@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/fwpart"
 )
 
 // fakePod builds an in-memory iPod: a 2048-byte-sector device with the

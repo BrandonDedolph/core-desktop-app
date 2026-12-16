@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
+	"github.com/BrandonDedolph/core-lib/flasher"
 )
 
 // The bug the user hit: after an Update the window kept saying the old

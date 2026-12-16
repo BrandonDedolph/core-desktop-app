@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
-	"github.com/BrandonDedolph/core-desktop-app/internal/organizer"
+	"github.com/BrandonDedolph/core-lib/librarian"
+	"github.com/BrandonDedolph/core-lib/organizer"
 )
 
 // Only the rows with something in them are drawn, in their usual order.

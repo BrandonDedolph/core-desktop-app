@@ -19,7 +19,7 @@ import (
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/player"
+	"github.com/BrandonDedolph/core-lib/player"
 )
 
 // The album sheet: what a click on a tile opens. It is the album the way a

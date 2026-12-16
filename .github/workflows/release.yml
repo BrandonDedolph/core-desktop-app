@@ -208,9 +208,9 @@ jobs:
           COMMIT="$(git rev-parse HEAD)"
           DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           LDFLAGS="-s -w"
-          LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Version=${VERSION}"
-          LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Commit=${COMMIT}"
-          LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Date=${DATE}"
+          LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Version=${VERSION}"
+          LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Commit=${COMMIT}"
+          LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Date=${DATE}"
           mkdir -p dist
           for arch in amd64 arm64; do
             echo "-> core-app-darwin-$arch"

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
+	"github.com/BrandonDedolph/core-lib/flac"
 )
 
 // shotAlbum writes one "Album - Artist" folder of n FLACs, each 30+i seconds

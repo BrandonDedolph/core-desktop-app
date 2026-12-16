@@ -8,8 +8,8 @@ import (
 	"runtime"
 	"strconv"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/flasher"
 	"github.com/spf13/cobra"
 )
 

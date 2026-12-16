@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
+	"github.com/BrandonDedolph/core-lib/fwpart"
 	"github.com/spf13/cobra"
 )
 

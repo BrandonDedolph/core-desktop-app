@@ -20,8 +20,8 @@ import (
 	"gioui.org/layout"
 	"gioui.org/unit"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // coverResult is one click's answer, handed from the job to drain.

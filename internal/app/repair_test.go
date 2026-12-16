@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/devicefs"
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/devicefs"
+	"github.com/BrandonDedolph/core-lib/doctor"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // The Summary tab's Library row is the doctor's library checks in words, and

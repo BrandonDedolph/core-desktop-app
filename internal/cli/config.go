@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/librarian"
 	"github.com/spf13/cobra"
 )
 

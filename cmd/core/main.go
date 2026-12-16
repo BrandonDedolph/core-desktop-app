@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 
 	"github.com/BrandonDedolph/core-desktop-app/internal/cli"
-	"github.com/BrandonDedolph/core-desktop-app/internal/selfupdate"
+	"github.com/BrandonDedolph/core-lib/selfupdate"
 )
 
 func main() {

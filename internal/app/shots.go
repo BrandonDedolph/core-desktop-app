@@ -6,10 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/coreart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/coreart"
+	"github.com/BrandonDedolph/core-lib/librarian"
+	"github.com/BrandonDedolph/core-lib/library"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // A real library under a canned state: `core-app --screenshot --source DIR`.

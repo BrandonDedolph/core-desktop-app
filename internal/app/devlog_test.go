@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/devicefs"
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
+	"github.com/BrandonDedolph/core-lib/devicefs"
+	"github.com/BrandonDedolph/core-lib/doctor"
 )
 
 var devLogAt = time.Date(2026, 11, 2, 14, 3, 0, 0, time.UTC)

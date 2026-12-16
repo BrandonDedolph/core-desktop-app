@@ -27,8 +27,8 @@ import (
 	"gioui.org/widget/material"
 	xdraw "golang.org/x/image/draw"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/coreart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/coreart"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // The album grid: the body of the window (direction B).

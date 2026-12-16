@@ -49,8 +49,8 @@ import (
 	"time"
 
 	"github.com/BrandonDedolph/core-desktop-app/internal/app"
-	"github.com/BrandonDedolph/core-desktop-app/internal/selfupdate"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/selfupdate"
+	"github.com/BrandonDedolph/core-lib/version"
 )
 
 func main() {

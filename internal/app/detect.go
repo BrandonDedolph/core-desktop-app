@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
+	"github.com/BrandonDedolph/core-lib/disk"
 )
 
 // Auto-detect: the window finds the iPod by itself, and notices when it

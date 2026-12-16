@@ -64,9 +64,9 @@ else
 fi
 
 LDFLAGS="-s -w"
-LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Version=${VERSION}"
-LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Commit=${COMMIT}"
-LDFLAGS="$LDFLAGS -X ${MODULE}/internal/version.Date=${DATE}"
+LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Version=${VERSION}"
+LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Commit=${COMMIT}"
+LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Date=${DATE}"
 
 echo "core cross-build (CLI + GUI)"
 echo "  module  $MODULE"

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
 )
 
 // online_art false: `fix --art` is a request to search the internet, and

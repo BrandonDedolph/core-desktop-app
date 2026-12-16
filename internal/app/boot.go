@@ -3,7 +3,7 @@ package app
 import (
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
+	"github.com/BrandonDedolph/core-lib/doctor"
 )
 
 // bootWords is the boot evidence as the Summary tab's "Last boot" line says

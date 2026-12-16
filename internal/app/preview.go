@@ -3,7 +3,7 @@ package app
 import (
 	"fmt"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // The sync preview: what a sync will do, shown before it does it. The

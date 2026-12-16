@@ -5,15 +5,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/installer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/doctor"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/fwpart"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/installer"
+	"github.com/BrandonDedolph/core-lib/library"
+	"github.com/BrandonDedolph/core-lib/syncer"
+	"github.com/BrandonDedolph/core-lib/version"
 )
 
 // This file is what the buttons do: one function per job, each handed

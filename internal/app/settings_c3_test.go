@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/library"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // Slice C3's keys follow rule 1: absent is the default, a default is not

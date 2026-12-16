@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/cidx"
-	"github.com/BrandonDedolph/core-desktop-app/internal/devicefs"
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
+	"github.com/BrandonDedolph/core-lib/cidx"
+	"github.com/BrandonDedolph/core-lib/devicefs"
+	"github.com/BrandonDedolph/core-lib/library"
 )
 
 // doctor's device half needs an iPod and its volume half does not, so

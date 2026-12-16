@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
-	"github.com/BrandonDedolph/core-desktop-app/internal/id3"
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
+	"github.com/BrandonDedolph/core-lib/flac"
+	"github.com/BrandonDedolph/core-lib/id3"
+	"github.com/BrandonDedolph/core-lib/library"
 )
 
 // The album sheet's tracklist, read off the album folder: one row per audio

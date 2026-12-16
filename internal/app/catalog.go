@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/library"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/library"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // The Library tab's views (library plan, L1): Albums, Artists, Genres and

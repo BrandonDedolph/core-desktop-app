@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
+	"github.com/BrandonDedolph/core-lib/disk"
 )
 
 // fakeVolume stands in for the two kernel32 calls. The command's own

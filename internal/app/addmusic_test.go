@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // The sheet: one row per album with its tick (on except the ones already

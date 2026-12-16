@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/firmware"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
+	"github.com/BrandonDedolph/core-lib/firmware"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
 	"github.com/spf13/cobra"
 )
 

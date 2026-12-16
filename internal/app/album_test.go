@@ -12,9 +12,9 @@ import (
 	"gioui.org/io/input"
 	"gioui.org/io/key"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
-	"github.com/BrandonDedolph/core-desktop-app/internal/player"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/flac"
+	"github.com/BrandonDedolph/core-lib/player"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // fakeAudio is the sheet's player in a test: it records what it was asked

@@ -25,14 +25,14 @@ import (
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
-	"github.com/BrandonDedolph/core-desktop-app/internal/organizer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/player"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/librarian"
+	"github.com/BrandonDedolph/core-lib/organizer"
+	"github.com/BrandonDedolph/core-lib/player"
+	"github.com/BrandonDedolph/core-lib/syncer"
+	"github.com/BrandonDedolph/core-lib/version"
 )
 
 // Shorthands. Gio code is 90 % these two types and the full names turn

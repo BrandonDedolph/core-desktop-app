@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	_ "github.com/BrandonDedolph/core-desktop-app/internal/identity"
 	"image"
 	_ "image/jpeg"
 	_ "image/png"
@@ -19,18 +20,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/devicefs"
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
-	"github.com/BrandonDedolph/core-desktop-app/internal/eject"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/installer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
-	"github.com/BrandonDedolph/core-desktop-app/internal/organizer"
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/devicefs"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/doctor"
+	"github.com/BrandonDedolph/core-lib/eject"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/fwpart"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/installer"
+	"github.com/BrandonDedolph/core-lib/librarian"
+	"github.com/BrandonDedolph/core-lib/organizer"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // Backend is everything the window cannot do by drawing: the disk, the
@@ -188,7 +189,7 @@ type RealBackend struct {
 	// (ghrelease.DefaultRepo, core-firmware).
 	Repo string
 	// AppRepo is the repository the app's own releases come from
-	// (ghrelease.AppRepo, core-desktop-app).
+	// (ghrelease.AppRepo(), core-desktop-app via internal/identity).
 	AppRepo string
 	// GOOS is runtime.GOOS, overridable in a test.
 	GOOS string
@@ -233,7 +234,7 @@ type RealBackend struct {
 // NewRealBackend wires the production backend.
 func NewRealBackend(backupDir string) *RealBackend {
 	cli, _ := CLIPath()
-	return &RealBackend{CLI: cli, BackupDir: backupDir, Repo: ghrelease.DefaultRepo, AppRepo: ghrelease.AppRepo, GOOS: runtime.GOOS}
+	return &RealBackend{CLI: cli, BackupDir: backupDir, Repo: ghrelease.DefaultRepo, AppRepo: ghrelease.AppRepo(), GOOS: runtime.GOOS}
 }
 
 // SetBackupDir re-points every later backup, flash and install at dir
@@ -645,7 +646,7 @@ func (b *RealBackend) Release(ctx context.Context) (Release, error) {
 func (b *RealBackend) AppRelease(ctx context.Context) (string, string, error) {
 	repo := b.AppRepo
 	if repo == "" {
-		repo = ghrelease.AppRepo
+		repo = ghrelease.AppRepo()
 	}
 	rel, err := b.releaseClient().LatestApp(ctx, repo)
 	if err != nil {

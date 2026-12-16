@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/syncer"
+	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // whyPlan is a plan of one album: copies with the given whys, skips to make

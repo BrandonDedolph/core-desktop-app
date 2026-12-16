@@ -6,8 +6,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/version"
 	"github.com/spf13/cobra"
 )
 

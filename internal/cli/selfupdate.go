@@ -4,13 +4,14 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
+	_ "github.com/BrandonDedolph/core-desktop-app/internal/identity"
 	"path/filepath"
 	"runtime"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/selfupdate"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/selfupdate"
+	"github.com/BrandonDedolph/core-lib/version"
 	"github.com/spf13/cobra"
 )
 
@@ -59,7 +60,7 @@ administrator) is refused before anything is downloaded.
 	cmd.Flags().BoolVarP(&yes, "yes", "y", false, "Do not ask before replacing the programs")
 	cmd.Flags().BoolVar(&prereleases, "prereleases", false,
 		"Also consider releases GitHub marks as pre-releases (default: prereleases in core config)")
-	cmd.Flags().StringVar(&repo, "repo", ghrelease.AppRepo, "GitHub repository the app's releases come from, as owner/name")
+	cmd.Flags().StringVar(&repo, "repo", ghrelease.AppRepo(), "GitHub repository the app's releases come from, as owner/name")
 	return cmd
 }
 

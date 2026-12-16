@@ -22,9 +22,9 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/coreart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/coreart"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // lowResCoverDp is the size of each of the two covers on a low-resolution row.

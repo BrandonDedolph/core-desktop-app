@@ -16,7 +16,7 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget/material"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/doctor"
+	"github.com/BrandonDedolph/core-lib/doctor"
 )
 
 // The iPod tab: this iPod, in rows a person can read — its name, its

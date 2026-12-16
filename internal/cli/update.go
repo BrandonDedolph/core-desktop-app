@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/flasher"
+	"github.com/BrandonDedolph/core-lib/fwpart"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
 	"github.com/spf13/cobra"
 )
 

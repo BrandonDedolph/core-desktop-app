@@ -16,9 +16,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
-	"github.com/BrandonDedolph/core-desktop-app/internal/coreart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
+	"github.com/BrandonDedolph/core-lib/artfetch"
+	"github.com/BrandonDedolph/core-lib/coreart"
+	"github.com/BrandonDedolph/core-lib/flac"
 )
 
 // Nothing in this file touches the network: both providers are pointed
@@ -50,7 +50,8 @@ func newFakeArtServer(t *testing.T) *fakeArtServer {
 		term := r.URL.Query().Get("term")
 		switch {
 		case strings.Contains(term, "Morgan Wallen"):
-			fixture, err := os.ReadFile(filepath.Join("..", "artfetch", "testdata", "itunes_search.json"))
+			// A copy of core-lib/artfetch/testdata/itunes_search.json.
+			fixture, err := os.ReadFile(filepath.Join("testdata", "itunes_search.json"))
 			if err != nil {
 				t.Error(err)
 				return

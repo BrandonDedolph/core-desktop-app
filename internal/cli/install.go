@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/disk"
-	"github.com/BrandonDedolph/core-desktop-app/internal/fwpart"
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/installer"
+	"github.com/BrandonDedolph/core-lib/disk"
+	"github.com/BrandonDedolph/core-lib/fwpart"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/installer"
 	"github.com/spf13/cobra"
 )
 

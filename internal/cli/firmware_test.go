@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/firmware"
+	"github.com/BrandonDedolph/core-lib/firmware"
 )
 
 // runCore drives the real command tree the way a user would, so the

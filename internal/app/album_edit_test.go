@@ -10,8 +10,8 @@ import (
 
 	"gioui.org/io/key"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flac"
-	"github.com/BrandonDedolph/core-desktop-app/internal/librarian"
+	"github.com/BrandonDedolph/core-lib/flac"
+	"github.com/BrandonDedolph/core-lib/librarian"
 )
 
 // editUI is a window on a fake backend with the sheet open on a three-track

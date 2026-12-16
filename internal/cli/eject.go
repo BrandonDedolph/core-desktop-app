@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/eject"
+	"github.com/BrandonDedolph/core-lib/eject"
 	"github.com/spf13/cobra"
 )
 

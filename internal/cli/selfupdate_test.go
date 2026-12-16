@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/selfupdate"
-	"github.com/BrandonDedolph/core-desktop-app/internal/version"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/selfupdate"
+	"github.com/BrandonDedolph/core-lib/version"
 )
 
 // selfUpdateBench is a program folder with core and core-app in it, this

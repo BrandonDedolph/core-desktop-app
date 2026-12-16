@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/artfetch"
+	"github.com/BrandonDedolph/core-lib/artfetch"
 )
 
 // The view is config.json's music_view: saved when it changes, read back by

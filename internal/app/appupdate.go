@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/ghrelease"
-	"github.com/BrandonDedolph/core-desktop-app/internal/selfupdate"
+	"github.com/BrandonDedolph/core-lib/ghrelease"
+	"github.com/BrandonDedolph/core-lib/selfupdate"
 )
 
 // The app updates itself (library plan L6): ··· → Update the app to vX.Y.Z
@@ -62,7 +62,7 @@ func (u *UI) startAppUpdate() {
 func (b *RealBackend) UpdateApp(ctx context.Context, tag string, emit func(Event)) (string, error) {
 	repo := b.AppRepo
 	if repo == "" {
-		repo = ghrelease.AppRepo
+		repo = ghrelease.AppRepo()
 	}
 	goos := b.GOOS
 	if goos == "" {

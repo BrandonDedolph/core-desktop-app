@@ -2,6 +2,13 @@
 
 ## Layout
 
+**Since the core-lib split, every package below except `cli/` and `app/` lives in
+[core-lib](https://github.com/BrandonDedolph/core-lib)** as `github.com/BrandonDedolph/core-lib/<name>`,
+shared with [core-tui](https://github.com/BrandonDedolph/core-tui). This repository keeps the two
+front ends and `internal/identity`, which tells core-lib it is linked into core-app. To change
+core-lib and this repository together, use a workspace in the parent directory
+(`go work init ./core-lib ./core-desktop-app`).
+
 ```
 cmd/core/         the CLI main (just calls cli.Root().Execute())
 cmd/core-app/     the desktop app main: flags, --screenshot, app.Main

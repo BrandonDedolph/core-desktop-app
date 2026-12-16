@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/organizer"
+	"github.com/BrandonDedolph/core-lib/organizer"
 	"github.com/spf13/cobra"
 )
 

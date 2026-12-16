@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/devicefs"
+	"github.com/BrandonDedolph/core-lib/devicefs"
 )
 
 // writeBootLog replaces the volume's CORELOG.BIN with an 8-block log whose

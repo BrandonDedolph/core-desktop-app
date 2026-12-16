@@ -20,7 +20,7 @@ import (
 	"gioui.org/widget"
 	"gioui.org/widget/material"
 
-	"github.com/BrandonDedolph/core-desktop-app/internal/flasher"
+	"github.com/BrandonDedolph/core-lib/flasher"
 )
 
 // The Settings sheet (docs/design/settings-plan.md, slice C1): every
