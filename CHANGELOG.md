@@ -8,6 +8,39 @@ of this repository; the window's About shows the one you run. The firmware has i
 and its own `v…` tags in [core-firmware](https://github.com/BrandonDedolph/core-firmware/blob/main/CHANGELOG.md).
 This release writes files for Core v0.2.0 or newer on the iPod.
 
+## Unreleased
+
+A draft for the next release (v0.4.0): everything merged since v0.3.0.
+
+- **The engine is its own repository.** Everything the window and `core` share — the disk,
+  flashing, sync, the library manager, the file formats, the update checks — is now
+  [core-lib](https://github.com/BrandonDedolph/core-lib), which
+  [core-tui](https://github.com/BrandonDedolph/core-tui), the terminal front end, links too. Nothing
+  you see changes; a fix there reaches both.
+- **Settings…** is one sheet for everything the app remembers, saved as it changes, in sections:
+  the music folder and Fix all's ticks, covers (offline, the low-resolution line, Deezer artist
+  pictures), duplicates, verify and eject after a sync, a genre map, a playlists folder, the update
+  check and pre-releases, backup retention and a log file. `core config` reads and writes the same
+  file, and the commands take their defaults from it.
+- **The Library tab** (the first tab, formerly Music) has the iPod's four views: Albums, Artists
+  (a mosaic of their covers, or a Deezer photo if you opt in), Genres and Songs.
+- **Add music…** copies a folder into your library under its tags' names, reads every copy back,
+  and only then clears the originals; Undo puts them back. `core add` does the same.
+- **Edit…** on an album writes its tags into the files in your library, then renames them to match;
+  the next sync takes the change across.
+- **The sync preview says why**: new, changed, renamed, covers, playlists and the index, with the
+  plan behind it.
+- **Summary lists the iPod's library problems**, and Repair is a sync through the same preview. It
+  also says whether the iPod actually started the firmware it holds (`core doctor --boot`).
+- **The iPod's own log** (`CORELOG.BIN`) is a tab in the log drawer.
+- **Browse…** is a chooser inside the window: no PowerShell, no console flash.
+- **The app updates itself**: ··· → Update the app, or `core self-update` — download, check the
+  `.sha256`, swap, relaunch.
+- Fixes: a FAT timestamp exactly an hour off (a daylight-saving shift) is the same file, so a sync
+  no longer re-copies everything twice a year; the clock stamp tells the iPod whether the computer
+  was on daylight time; every cover in the grid is drawn at full strength; the bar names the iPod
+  alone.
+
 ## v0.3.0 — 2026-11-01
 
 The first release of the app under its own version. The firmware is unchanged.
