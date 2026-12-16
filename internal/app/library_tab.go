@@ -768,13 +768,6 @@ func relPath(root, p string) string {
 	return p
 }
 
-func plural(n int) string {
-	if n == 1 {
-		return ""
-	}
-	return "s"
-}
-
 // rescan is the Rescan button on the Library tab and on the empty grid: the
 // same scan-then-preview a newly chosen folder gets, so the grid fills as
 // well as the problem list.

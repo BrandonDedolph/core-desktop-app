@@ -28,23 +28,6 @@ import (
 // the tab is on screen. Never while such a job runs: a request then waits
 // for the job to end, and the pane keeps what it last read.
 
-// LogTab is one of the drawer's two tabs.
-type LogTab int
-
-// The tabs, in the order they are drawn.
-const (
-	LogTabWindow LogTab = iota
-	LogTabIPod
-)
-
-// String names the tab as it is drawn.
-func (t LogTab) String() string {
-	if t == LogTabIPod {
-		return "The iPod"
-	}
-	return "This window"
-}
-
 // What the iPod tab says when there is no log to show.
 const (
 	devLogNoIPod   = "No iPod"

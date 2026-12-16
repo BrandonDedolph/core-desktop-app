@@ -241,7 +241,7 @@ func (u *UI) openSettings() {
 	s.verifyTick.Value = u.cfg.VerifySync
 	s.ejectTick.Value = u.cfg.EjectAfterSync
 	s.preTick.Value = u.cfg.Prereleases
-	u.systemNow = ThemeSystem.Resolve()
+	u.systemNow = resolveTheme(ThemeSystem)
 	u.settings = s
 }
 
@@ -1263,7 +1263,7 @@ func (u *UI) themeLabel(t Theme) string {
 		return t.String()
 	}
 	if u.systemNow == "" {
-		u.systemNow = ThemeSystem.Resolve()
+		u.systemNow = resolveTheme(ThemeSystem)
 	}
 	return "System — " + u.systemNow.String() + " now"
 }

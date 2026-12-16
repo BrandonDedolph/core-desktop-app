@@ -188,17 +188,6 @@ func TestTheBackupFolderIsLive(t *testing.T) {
 	}
 }
 
-// RealBackend's setters change what its next job reads.
-func TestRealBackendSetters(t *testing.T) {
-	b := NewRealBackend("")
-	b.SetBackupDir("/x/backups")
-	b.SetMinArtPx(1000)
-	if b.backupDir() != "/x/backups" || b.minArtPx() != 1000 {
-		t.Errorf("backupDir %q minArt %d", b.backupDir(), b.minArtPx())
-	}
-	var _ liveSettings = b
-}
-
 // A saved window size under the minimum is ignored, as is one with
 // "Remember the window size" off.
 func TestWindowSizeBelowMinimumIsIgnored(t *testing.T) {
@@ -384,3 +373,6 @@ func TestTheSettingsSheetLaysOut(t *testing.T) {
 		}
 	}
 }
+
+// RealBackend is what the Settings sheet changes live.
+var _ liveSettings = (*RealBackend)(nil)

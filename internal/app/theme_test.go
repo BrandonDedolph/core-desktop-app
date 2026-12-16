@@ -50,10 +50,10 @@ func TestParseTheme(t *testing.T) {
 	if _, err := ParseTheme("sage"); err == nil {
 		t.Error("ParseTheme accepted a theme the app does not have")
 	}
-	if ThemeLinen.Resolve() != ThemeLinen || ThemeOnyx.Resolve() != ThemeOnyx {
+	if resolveTheme(ThemeLinen) != ThemeLinen || resolveTheme(ThemeOnyx) != ThemeOnyx {
 		t.Error("a named theme resolved to something else")
 	}
-	if r := ThemeSystem.Resolve(); r != ThemeLinen && r != ThemeOnyx {
+	if r := resolveTheme(ThemeSystem); r != ThemeLinen && r != ThemeOnyx {
 		t.Errorf("System resolved to %q", r)
 	}
 }

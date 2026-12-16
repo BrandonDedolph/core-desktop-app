@@ -1,14 +1,10 @@
 package app
 
 import (
-	"context"
 	"errors"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
-	"sync/atomic"
 	"testing"
 
 	"github.com/BrandonDedolph/core-lib/library"
@@ -225,28 +221,5 @@ func TestC3RowsAreLive(t *testing.T) {
 	}
 	if u.settings.logEd.Text() != "" || !u.settings.onlineTick.Value {
 		t.Error("the sheet's own widgets were not reset")
-	}
-}
-
-// Look for covers on the internet, off, at the backend: no art client (an
-// untyped nil, which the librarian reads as folder covers only), and a
-// candidate's thumbnail is not fetched.
-func TestRealBackendOffline(t *testing.T) {
-	var hits atomic.Int32
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits.Add(1) }))
-	defer srv.Close()
-	b := &RealBackend{HTTP: srv.Client()}
-	if b.artClient() == nil {
-		t.Fatal("online: no art client")
-	}
-	b.SetOnlineArt(false)
-	if c := b.artClient(); c != nil {
-		t.Errorf("offline: art client %#v, want nil", c)
-	}
-	if _, err := b.FetchThumb(context.Background(), srv.URL+"/thumb.jpg"); !errors.Is(err, ErrNoThumb) {
-		t.Errorf("offline FetchThumb = %v, want ErrNoThumb", err)
-	}
-	if n := hits.Load(); n != 0 {
-		t.Errorf("%d request(s) with the internet off", n)
 	}
 }

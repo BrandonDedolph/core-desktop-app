@@ -6,7 +6,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"strings"
 
 	"gioui.org/op"
 	xfont "golang.org/x/image/font"
@@ -132,46 +131,10 @@ func luma(c color.NRGBA) int {
 	return (299*int(c.R) + 587*int(c.G) + 114*int(c.B)) / 1000
 }
 
-// Theme is the palette choice: the one the system implies, or one of the
-// two named. It is what config.json stores as "theme"; the empty string
-// is System, so a config written before the field existed follows the
-// system.
-type Theme string
-
-const (
-	ThemeSystem Theme = ""
-	ThemeLinen  Theme = "linen"
-	ThemeOnyx   Theme = "onyx"
-)
-
-// ParseTheme reads the --theme flag's spelling (and config.json's).
-func ParseTheme(s string) (Theme, error) {
-	switch strings.ToLower(strings.TrimSpace(s)) {
-	case "", "system", "auto":
-		return ThemeSystem, nil
-	case "linen", "light":
-		return ThemeLinen, nil
-	case "onyx", "dark":
-		return ThemeOnyx, nil
-	}
-	return ThemeSystem, fmt.Errorf("theme %q: want system, linen or onyx", s)
-}
-
-// String is the word a menu would show.
-func (t Theme) String() string {
-	switch t {
-	case ThemeLinen:
-		return "Linen"
-	case ThemeOnyx:
-		return "Onyx"
-	}
-	return "System"
-}
-
-// Resolve turns System into the palette the OS asks for: Onyx when the
+// resolveTheme turns System into the palette the OS asks for: Onyx when the
 // system is dark (systemDark, per OS), Linen otherwise. An unknown
 // spelling — a config from a newer build — is System too.
-func (t Theme) Resolve() Theme {
+func resolveTheme(t Theme) Theme {
 	switch t {
 	case ThemeLinen, ThemeOnyx:
 		return t
@@ -182,9 +145,9 @@ func (t Theme) Resolve() Theme {
 	return ThemeLinen
 }
 
-// Palette is the resolved choice's colours.
-func (t Theme) Palette() Palette {
-	if t.Resolve() == ThemeOnyx {
+// themePalette is the resolved choice's colours.
+func themePalette(t Theme) Palette {
+	if resolveTheme(t) == ThemeOnyx {
 		return OnyxPalette()
 	}
 	return LinenPalette()
@@ -240,7 +203,7 @@ func newTheme(t Theme) (*material.Theme, Palette) {
 	th.Shaper = text.NewShaper(text.WithCollection(fontCollection()))
 	th.Face = Nunito
 	th.TextSize = unit.Sp(14)
-	pal := t.Palette()
+	pal := themePalette(t)
 	setMaterial(th, pal)
 	return th, pal
 }
@@ -272,7 +235,7 @@ func (u *UI) FocusGained() {
 // draws in the new tokens, because every widget reads u.pal per frame.
 func (u *UI) applyTheme(t Theme) {
 	u.theme = t
-	u.pal = t.Palette()
+	u.pal = themePalette(t)
 	setMaterial(u.th, u.pal)
 	u.invalidate()
 }

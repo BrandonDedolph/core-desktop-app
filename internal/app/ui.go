@@ -1651,19 +1651,6 @@ func (u *UI) spaceText() string {
 	return ""
 }
 
-// humanBinary is a byte count in 1024-based units with the names Windows
-// gives them (GB, MB, KB), one decimal for GB.
-func humanBinary(n int64) (string, string) {
-	switch {
-	case n >= 1<<30:
-		return fmt.Sprintf("%.1f", float64(n)/(1<<30)), "GB"
-	case n >= 1<<20:
-		return fmt.Sprintf("%.0f", float64(n)/(1<<20)), "MB"
-	default:
-		return fmt.Sprintf("%.0f", float64(n)/(1<<10)), "KB"
-	}
-}
-
 // actions is the right of the bar: primary (or Cancel), Eject, "···".
 func (u *UI) actions(gtx C) D {
 	act := u.st.Primary()

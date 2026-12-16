@@ -245,7 +245,7 @@ func TestFocusGainedReappliesSystem(t *testing.T) {
 	u := NewUI(Options{Theme: &sys})
 	u.pal = OnyxPalette() // pretend the system was dark last time
 	u.FocusGained()
-	if u.pal != ThemeSystem.Palette() {
+	if u.pal != themePalette(ThemeSystem) {
 		t.Error("focus did not re-read System")
 	}
 	onyx := ThemeOnyx

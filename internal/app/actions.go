@@ -375,16 +375,6 @@ func (u *UI) checkApp(ctx context.Context, running string, emit func(Event)) {
 	u.mu.Unlock()
 }
 
-// installedTag is the "v0.1.2" out of fwpart.VersionText's
-// "v0.1.2 (build …)", or "" when the text does not start with a tag.
-func installedTag(firmware string) string {
-	tag, _, _ := strings.Cut(strings.TrimSpace(firmware), " ")
-	if strings.HasPrefix(tag, "v") {
-		return tag
-	}
-	return ""
-}
-
 func (u *UI) startFlash(file string) {
 	g := u.gate("Write " + fileBase(file) + " to this iPod?")
 	g.image = file

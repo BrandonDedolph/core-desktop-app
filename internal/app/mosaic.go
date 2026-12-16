@@ -75,18 +75,6 @@ func fill(dst draw.Image, r image.Rectangle, src image.Image) {
 // mosaicMost is how many covers a mosaic uses.
 const mosaicMost = 4
 
-// artistPicKey is the part of an artist's cache key that does not change
-// with the size: the name and the album folders, in mosaic order.
-func artistPicKey(ar Artist, albums []Album) string {
-	var b strings.Builder
-	b.WriteString(ar.Name)
-	for _, i := range ar.Albums {
-		b.WriteByte('\x00')
-		b.WriteString(albums[i].Dir)
-	}
-	return b.String()
-}
-
 // artistPicMod is the artist picture's date: its albums' newest.
 func artistPicMod(albums []Album, idx []int) time.Time {
 	var t time.Time
@@ -182,7 +170,7 @@ func (u *UI) artistPicture(ar *Artist, box int) (paint.ImageOp, bool) {
 	if u.deezerOn() {
 		kind = picDeezer
 	}
-	return u.artistThumbs.get(artistKeyFor(kind, coverPx(box), ar.pic), artistPicMod(u.st.Albums, ar.Albums))
+	return u.artistThumbs.get(artistKeyFor(kind, coverPx(box), ar.Pic), artistPicMod(u.st.Albums, ar.Albums))
 }
 
 // artistArt draws an artist's square: the picture, or the plain tile with
