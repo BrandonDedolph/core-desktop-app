@@ -3,18 +3,18 @@
 Go 1.22.10 (`.tool-versions`), from the repository root:
 
 ```bash
-go build -o core ./cmd/core
+go build -o core github.com/BrandonDedolph/core-lib/cmd/core
 ./core --help
 ```
 
 The CLI is pure Go, so one machine cross-compiles every target:
 
 ```bash
-CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -o core-darwin-amd64  ./cmd/core
-CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -o core-darwin-arm64  ./cmd/core
-CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -o core-linux-amd64   ./cmd/core
-CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -o core-linux-arm64   ./cmd/core
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o core-windows.exe   ./cmd/core
+CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build -o core-darwin-amd64  github.com/BrandonDedolph/core-lib/cmd/core
+CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build -o core-darwin-arm64  github.com/BrandonDedolph/core-lib/cmd/core
+CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build -o core-linux-amd64   github.com/BrandonDedolph/core-lib/cmd/core
+CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build -o core-linux-arm64   github.com/BrandonDedolph/core-lib/cmd/core
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o core-windows.exe   github.com/BrandonDedolph/core-lib/cmd/core
 ```
 
 ## Building `core-app`
@@ -172,8 +172,8 @@ since a layout bug once allocated 40 GB in one frame:
 
 **Almost all of these tests live in [core-lib](https://github.com/BrandonDedolph/core-lib) now**
 (devicefs, coreart, cidx, library and the rest), and its CI runs them with core-firmware checked
-out. Run the command below in a core-lib checkout; here only `internal/cli`'s index test and
-`TestSnapshot` (`CORE_SNAPSHOT_DIR`) still read these variables.
+out. Run the command below in a core-lib checkout; here only
+`TestSnapshot` (`CORE_SNAPSHOT_DIR`) still reads one of these variables.
 
 Several tests check Go output against the firmware repository — its Python tools in `tools/`
 (`build_index.py`, `make_config.py`, `make_log.py`, `make_otg.py`, `coreart.py`), its C headers

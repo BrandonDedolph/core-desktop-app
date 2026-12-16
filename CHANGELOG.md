@@ -16,7 +16,8 @@ A draft for the next release (v0.4.0): everything merged since v0.3.0.
   flashing, sync, the library manager, the file formats, the update checks — is now
   [core-lib](https://github.com/BrandonDedolph/core-lib), which
   [core-tui](https://github.com/BrandonDedolph/core-tui), the terminal front end, links too. Nothing
-  you see changes; a fix there reaches both.
+  you see changes; a fix there reaches both. The `core` command line moved there too; every
+  release still carries it beside `core-app`, built from the core-lib version this one pins.
 - **Settings…** is one sheet for everything the app remembers, saved as it changes, in sections:
   the music folder and Fix all's ticks, covers (offline, the low-resolution line, Deezer artist
   pictures), duplicates, verify and eject after a sync, a genre map, a playlists folder, the update

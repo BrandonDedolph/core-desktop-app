@@ -68,6 +68,12 @@ LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Version=${VERSIO
 LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Commit=${COMMIT}"
 LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Date=${DATE}"
 
+# The CLI is core-lib's cmd/core, at the version go.mod pins. Stamped as part
+# of this release: its self-update and User-Agent say core-desktop-app, so
+# the core beside core-app updates with it.
+CLI_LDFLAGS="$LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Product=core-app"
+CLI_LDFLAGS="$CLI_LDFLAGS -X github.com/BrandonDedolph/core-lib/version.Repo=BrandonDedolph/core-desktop-app"
+
 echo "core cross-build (CLI + GUI)"
 echo "  module  $MODULE"
 echo "  version $VERSION"
@@ -91,7 +97,7 @@ while read -r name goos goarch; do
   [ -n "$name" ] || continue
   echo "  -> $name"
   CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
-    go build -trimpath -ldflags "$LDFLAGS" -o "$OUT/$name" ./cmd/core
+    go build -trimpath -ldflags "$CLI_LDFLAGS" -o "$OUT/$name" github.com/BrandonDedolph/core-lib/cmd/core
 done <<< "$TARGETS"
 
 # ---------------------------------------------------------------------

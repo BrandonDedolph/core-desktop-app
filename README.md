@@ -72,7 +72,7 @@ flashes the image.
 Go 1.22.10 (`.tool-versions`), from the repository root:
 
 ```bash
-go build -o core ./cmd/core                       # the CLI, pure Go, cross-compiles anywhere
+go build -o core github.com/BrandonDedolph/core-lib/cmd/core  # the CLI, pure Go, cross-compiles anywhere
 go build -tags novulkan -o core-app ./cmd/core-app   # the window (Linux; see BUILD.md for Windows and macOS)
 go test -tags noaudio ./...                        # never opens an audio device
 ```
