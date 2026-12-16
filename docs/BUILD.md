@@ -170,6 +170,11 @@ since a layout bug once allocated 40 GB in one frame:
 
 ### Parity env vars
 
+**Almost all of these tests live in [core-lib](https://github.com/BrandonDedolph/core-lib) now**
+(devicefs, coreart, cidx, library and the rest), and its CI runs them with core-firmware checked
+out. Run the command below in a core-lib checkout; here only `internal/cli`'s index test and
+`TestSnapshot` (`CORE_SNAPSHOT_DIR`) still read these variables.
+
 Several tests check Go output against the firmware repository — its Python tools in `tools/`
 (`build_index.py`, `make_config.py`, `make_log.py`, `make_otg.py`, `coreart.py`), its C headers
 and sources — or against real data. They **skip** — never fail — when the thing they need is
@@ -187,7 +192,7 @@ CORE_REPO=/path/to/core-firmware CORE_PARITY_SRC=/path/to/Music/MC \
 | Variable | What it points at | Used by |
 |---|---|---|
 | `CORE_REPO` | a checkout of [core-firmware](https://github.com/BrandonDedolph/core-firmware), for tests that run its Python tools or grep its C sources (caps in `core/kernel/main.c`, `settings_defaults()` in `core/ui/settings.c`, the art sizes in `core/ui/artcache.h`, the name-hash vectors, `tools/artist_genres.json`, the MP3 vectors in `core/tests/codec-vectors`). Unset: those tests skip. | S2, S3, S4a |
-| `CORE_REQUIRE_PARITY` | `1` turns every firmware-parity skip (no `CORE_REPO`, no `python3`, no `ffprobe`) into a failure. CI sets it. Tests that want `CORE_PARITY_SRC` or a dump still skip. Helper: `internal/testutil`. | CI |
+| `CORE_REQUIRE_PARITY` | `1` turns every firmware-parity skip (no `CORE_REPO`, no `python3`, no `ffprobe`) into a failure. CI sets it. Tests that want `CORE_PARITY_SRC` or a dump still skip. Helper: core-lib's `testutil`. | CI |
 | `CORE_PARITY_SRC` | the source music tree (`…/Music/MC`), read and never written | S1, S2, S3, S4b |
 | `CORE_PARITY_IDX` | an oracle `CORELIB.IDX` built by core-firmware's `tools/build_index.py` | S2 |
 | `CORE_FWPART_DUMP` | a firmware-partition dump (`ipodpatcher -r`), or several separated by `:` | S5 |
