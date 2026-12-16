@@ -12,6 +12,9 @@ This release writes files for Core v0.2.0 or newer on the iPod.
 
 A draft for the next release (v0.4.0): everything merged since v0.3.0.
 
+- **The sync preview says what happens to albums that aren't in your folder.** Their files stay
+  on the iPod, but the index the sync writes is built from your folder alone, so the iPod stops
+  listing them. The preview used to say they "stay".
 - **The engine is its own repository.** Everything the window and `core` share — the disk,
   flashing, sync, the library manager, the file formats, the update checks — is now
   [core-lib](https://github.com/BrandonDedolph/core-lib), which

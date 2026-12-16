@@ -86,7 +86,7 @@ func TestPreviewOfAChangedOnlyPlan(t *testing.T) {
 	want := map[string]string{
 		"Changed since the last sync":     "1 album · 4 tracks · 40 MB",
 		"Index":                           "unchanged",
-		"On the iPod, not in your folder": "1 album stays (Sync and remove deletes it)",
+		"On the iPod, not in your folder": "1 album drops off the iPod's list — its files stay; Sync and remove deletes it",
 	}
 	if got := card(d); !sameMap(got, want) {
 		t.Errorf("card = %v, want %v", got, want)
@@ -176,7 +176,7 @@ func TestCannedPreview(t *testing.T) {
 			t.Errorf("the canned card has no %q line: %v", l, got)
 		}
 	}
-	if got[previewStaysLabel] != "2 albums stay (Sync and remove deletes them)" {
+	if got[previewStaysLabel] != "2 albums drop off the iPod's list — their files stay; Sync and remove deletes them" {
 		t.Errorf("stays = %q", got[previewStaysLabel])
 	}
 	for _, bad := range []string{"dry run", "Dry run", "prune", "Prune"} {

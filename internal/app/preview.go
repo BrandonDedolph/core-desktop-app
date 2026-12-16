@@ -233,9 +233,11 @@ func previewCard(plan *syncer.Plan, albums []Album, info func(string) (int64, bo
 		if albumsOnly {
 			noun = "album"
 		}
-		v := fmt.Sprintf("%d %ss stay (Sync and remove deletes them)", k, noun)
+		// Not "stay": the files do, but the index a sync writes is built
+		// from the folder alone, so the iPod stops listing them.
+		v := fmt.Sprintf("%d %ss drop off the iPod's list — their files stay; Sync and remove deletes them", k, noun)
 		if k == 1 {
-			v = fmt.Sprintf("1 %s stays (Sync and remove deletes it)", noun)
+			v = fmt.Sprintf("1 %s drops off the iPod's list — its files stay; Sync and remove deletes it", noun)
 		}
 		rows = append(rows, cardRow{label: previewStaysLabel, value: v})
 	}
