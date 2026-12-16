@@ -6,8 +6,6 @@ import (
 	"hash/fnv"
 	"image"
 	"image/color"
-	"path/filepath"
-	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -22,8 +20,6 @@ import (
 	"gioui.org/unit"
 	"gioui.org/widget"
 	"gioui.org/widget/material"
-
-	"github.com/BrandonDedolph/core-lib/syncer"
 )
 
 // The album grid: the body of the window (direction B).
@@ -45,99 +41,6 @@ const (
 	tileMax = 120
 	tileGap = 12
 )
-
-// AlbumsFromPlan turns one dry-run plan into the grid.
-//
-// The plan is the only source: it already lists every source file, which album
-// it belongs to and whether the iPod has it, so a second scan would be a second
-// answer to the same question.
-//
-// The state rule is the plan's own arithmetic. No copies at all means the whole
-// album is on the device. Every track a copy means the device has none of it —
-// which is what NEW means to a person, and it is true whether the folder is
-// missing or was emptied by hand. Anything in between is CHANGED.
-func AlbumsFromPlan(plan *syncer.Plan) []Album {
-	if plan == nil {
-		return nil
-	}
-	byName := map[string]*Album{}
-	at := func(op syncer.FileOp) *Album {
-		a := byName[op.Album]
-		if a == nil {
-			a = &Album{Device: op.Album, Title: op.Album, Dir: filepath.Dir(op.Src)}
-			byName[op.Album] = a
-		}
-		if a.Dir == "" || a.Dir == "." {
-			a.Dir = filepath.Dir(op.Src)
-		}
-		if op.ModTime.After(a.Mod) {
-			a.Mod = op.ModTime
-		}
-		return a
-	}
-	for _, op := range plan.Copy {
-		a := at(op)
-		a.Tracks++
-		a.Copy++
-		a.Bytes += op.Size
-		if op.Why == syncer.WhyNew {
-			a.New++
-		} else {
-			a.Changed++
-		}
-	}
-	for _, op := range plan.Skip {
-		at(op).Tracks++
-	}
-	for _, op := range plan.Rename {
-		// A rename is a file the device already holds under another
-		// spelling: no bytes cross the cable, so it is not a copy, but
-		// the album is not untouched either.
-		a := at(op)
-		a.Tracks++
-		a.Renamed++
-	}
-	// The art ops know the album's source folder even for an album whose
-	// every file was skipped in a plan that did not carry paths.
-	for _, op := range plan.Art {
-		if a := byName[op.Album]; a != nil && op.SrcFLAC != "" && (a.Dir == "" || a.Dir == ".") {
-			a.Dir = filepath.Dir(op.SrcFLAC)
-		}
-	}
-
-	order := plan.AlbumOrder
-	if len(order) == 0 {
-		for name := range byName {
-			order = append(order, name)
-		}
-		sort.Strings(order)
-	}
-	out := make([]Album, 0, len(byName))
-	seen := map[string]bool{}
-	for _, name := range order {
-		a := byName[name]
-		if a == nil || seen[name] {
-			continue
-		}
-		seen[name] = true
-		// NEW is an album the iPod has nothing of: every track is a copy
-		// and every copy is of a file the iPod does not have. An album
-		// whose every track changed is CHANGED, the word the preview uses
-		// for it — one chip for "the iPod has an older copy" and another
-		// for "the iPod has never seen it" is the whole point of the two.
-		switch {
-		case a.Copy == 0:
-			a.State = TileOnDevice
-		case a.New == a.Tracks:
-			a.State = TileNew
-		default:
-			a.State = TileChanged
-		}
-		out = append(out, *a)
-	}
-	songsFromScan(out, plan)
-	return out
-}
 
 // --- the thumbnail cache -----------------------------------------------
 
