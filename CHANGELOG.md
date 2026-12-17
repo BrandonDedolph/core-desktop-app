@@ -12,6 +12,8 @@ This release writes files for Core v0.2.0 or newer on the iPod.
 
 A draft for the next release (v0.4.0): everything merged since v0.3.0.
 
+- **No "update" that goes backwards.** An iPod running a development build past the latest
+  release was offered that release as an update; now it isn't.
 - **The sync preview says what happens to albums that aren't in your folder.** Their files stay
   on the iPod, but the index the sync writes is built from your folder alone, so the iPod stops
   listing them. The preview used to say they "stay".
