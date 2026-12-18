@@ -4,7 +4,7 @@ go 1.22
 
 require (
 	gioui.org v0.8.0
-	github.com/BrandonDedolph/core-lib v0.0.0-20261217000023-7eaf3f51db72
+	github.com/BrandonDedolph/core-lib v0.0.0-20261218045642-bcae377d029c
 	golang.org/x/image v0.18.0
 	golang.org/x/sys v0.25.0
 )
