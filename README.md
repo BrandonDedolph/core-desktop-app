@@ -22,9 +22,6 @@ in order.
   prompt), so it reads the disk and flashes in-process; if it is somehow running unelevated it
   runs the `core` CLI beside it under UAC.
 
-<p align="center"><img src="docs/screens/core_app.png" alt="the core desktop app, Linen" width="640"></p>
-<p align="center"><img src="docs/screens/core_app_artists.png" alt="the Library tab's Artists view" width="640"></p>
-
 How to use both is in **[docs/GUIDE.md](docs/GUIDE.md)**; the rest of the repository's writing
 is under **[docs/](docs/)**:
 
